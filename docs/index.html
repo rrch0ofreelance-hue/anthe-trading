@@ -1293,7 +1293,7 @@ body.light .split-grid-menu{box-shadow:var(--shadow-lg-light)}
 ::view-transition-group(sp-2),::view-transition-group(sp-3){
   animation-duration:.45s;animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
 
-/* ═══ TradingPro subscription ═══ */
+/* ═══ "Test feature" window and the closed AI screen ═══ */
 .pro-chip{font-size:9px;font-weight:800;letter-spacing:0.5px;color:#000;background:var(--green);
   padding:2px 7px;border-radius:6px;font-family:var(--font)}
 .split-btn-pro{position:relative}
@@ -1318,32 +1318,15 @@ body.light .pro-sheet{background:#fff}
   display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(0,230,118,0.35)}
 .pro-name{font-size:20px;font-weight:800;color:var(--text);font-family:var(--font)}
 .pro-tag{font-size:12px;color:var(--text3)}
-.pro-price{display:flex;align-items:baseline;gap:4px;margin:14px 0}
-.pro-price-num{font-size:38px;font-weight:800;color:var(--green);font-family:'JetBrains Mono',monospace}
-.pro-price-per{font-size:14px;color:var(--text3)}
-.pro-features{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
-.pro-feat{display:flex;align-items:center;gap:12px}
-.pro-feat-ic{width:34px;height:34px;flex-shrink:0;border-radius:10px;background:var(--green-dim);
-  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--green)}
-.pro-feat b{display:block;font-size:14px;color:var(--text);font-weight:700}
-.pro-feat span{font-size:11px;color:var(--text3)}
-.pro-pay-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
-.pro-pays{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.pro-pay{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;
-  border:1.5px solid var(--border);background:var(--bg2);transition:border-color .18s,background .18s,transform .12s cubic-bezier(0.34,1.56,0.64,1);
-  -webkit-tap-highlight-color:transparent}
-.pro-pay:active{transform:scale(0.98)}
-.pro-pay.sel{border-color:var(--green);background:var(--green-dim)}
-.pro-pay-ic{width:34px;height:34px;flex-shrink:0;border-radius:9px;color:#fff;font-weight:800;font-size:17px;
-  display:flex;align-items:center;justify-content:center}
-.pro-pay-name{font-size:14px;font-weight:700;color:var(--text)}
-.pro-pay-net{margin-left:auto;font-size:10px;color:var(--text3);text-align:right}
+#modal-pro .pro-sheet{overflow:hidden}
+.pro-text{font-size:14px;line-height:1.55;color:var(--text2);margin:14px 0 0}
+.pro-text[hidden]{display:none}
+.pro-text+.pro-cta{margin-top:20px}
 .pro-cta{width:100%;padding:15px;border-radius:14px;border:none;cursor:pointer;font-family:var(--font);
   font-size:15px;font-weight:800;color:#000;background:var(--green);transition:opacity .2s,transform .12s;
   box-shadow:0 6px 20px rgba(0,230,118,0.3)}
 .pro-cta:disabled{opacity:0.45;cursor:not-allowed;box-shadow:none;background:var(--bg3,var(--bg2));color:var(--text3)}
 .pro-cta:not(:disabled):active{transform:scale(0.98)}
-.pro-demo-note{font-size:10.5px;color:var(--text3);line-height:1.5;text-align:center;margin-top:12px}
 .pro-close{width:100%;padding:12px;margin-top:8px;border:none;background:none;color:var(--text3);
   font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer}
 /* Multi-wallet options */
@@ -2433,8 +2416,6 @@ body.light .cm-preview{background:rgba(16,32,72,0.05)!important}
 .pro-overlay,.modal-overlay,.profile-overlay,.coin-modal-overlay{backdrop-filter:none;-webkit-backdrop-filter:none}
 .pro-overlay.open,.modal-overlay.open,.profile-overlay.open,.coin-modal-overlay.open{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .pro-logo{background:var(--grad)!important;box-shadow:0 10px 30px -8px rgba(58,214,255,0.6)!important}
-.pro-price-num{font-family:var(--font)!important;font-weight:300!important;letter-spacing:-1.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.pro-pay.sel{border-color:rgba(58,214,255,0.6)!important;background:rgba(58,214,255,0.08)!important}
 .pro-chip{background:var(--grad)!important;color:#041018!important}
 .ton-hero{border-radius:var(--r-xl)!important}
 .ton-hero-title{color:var(--text)!important;font-weight:700!important;letter-spacing:-0.4px}
@@ -2943,15 +2924,15 @@ body.light .cxm .cxm-item:hover,body.light .cxm-row.open>.cxm-item{background:rg
   <!-- AI SCREEN -->
   <div class="screen" id="screen-ai">
     <div style="height:10px"></div>
-    <div class="section-title" style="display:flex;align-items:center;gap:8px" data-i18n="AI Прогнози">🤖 AI Прогнози <span class="pro-chip">PRO</span></div>
+    <div class="section-title" style="display:flex;align-items:center;gap:8px"><span data-i18n="AI Прогнози">AI Прогнози</span> <span class="pro-chip">TEST</span></div>
 
     <!-- Locked (no subscription) -->
     <div id="ai-locked">
       <div class="pro-lock-card">
-        <div class="pro-lock-ic">🔒</div>
+        <div class="pro-lock-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--cyan,#3ad6ff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.9 18a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 9.2V3M7.6 14.5h8.8"/></svg></div>
         <div class="pro-lock-title" data-i18n="ШІ-прогнози на базі Claude">ШІ-прогнози на базі Claude</div>
         <div class="pro-lock-sub" data-i18n="Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.">Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.</div>
-        <button class="ai-generate-btn" style="width:auto;padding:13px 26px;margin-top:6px" onclick="openProModal('forecast')" data-i18n="Розблокувати з TradingPro">✨ Розблокувати з TradingPro</button>
+        <button class="ai-generate-btn" style="width:auto;padding:13px 26px;margin-top:6px" onclick="openProModal('forecast')" data-i18n="Спробувати тестову функцію">Спробувати тестову функцію</button>
       </div>
     </div>
 
@@ -3356,47 +3337,23 @@ body.light .cxm .cxm-item:hover,body.light .cxm-row.open>.cxm-item{background:rg
   </button>
 </div>
 
-<!-- TradingPro Subscription Modal -->
+<!-- "Test feature" window: shown once before Split View and the AI forecast; no prices, no payment -->
 <div class="pro-overlay" id="modal-pro" onclick="if(event.target===this)closeProModal()">
-  <div class="pro-sheet">
+  <div class="pro-sheet" role="dialog" aria-modal="true" aria-labelledby="pro-name">
     <div class="profile-sheet-handle"></div>
     <div class="pro-head">
-      <div class="pro-logo">✨</div>
+      <div class="pro-logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#041018" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.9 18a2 2 0 0 0 1.7 3h10.8a2 2 0 0 0 1.7-3L14 9.2V3M7.6 14.5h8.8"/></svg></div>
       <div>
-        <div class="pro-name">TradingPro</div>
-        <div class="pro-tag" data-i18n="Повний доступ до преміум-функцій">Повний доступ до преміум-функцій</div>
+        <div class="pro-name" id="pro-name">Split View</div>
+        <div class="pro-tag" data-i18n="Тестова функція">Тестова функція</div>
       </div>
     </div>
-    <div class="pro-price"><span class="pro-price-num">$5</span><span class="pro-price-per" data-i18n="/ місяць">/ місяць</span></div>
-    <div class="pro-features">
-      <div class="pro-feat"><span class="pro-feat-ic">◧</span><div><b data-i18n="Split View">Split View</b><span data-i18n="до 4 графіків одночасно">до 4 графіків одночасно</span></div></div>
-      <div class="pro-feat"><span class="pro-feat-ic">🤖</span><div><b data-i18n="ШІ-прогнози Claude">ШІ-прогнози Claude</b><span data-i18n="аналіз будь-якої монети">аналіз будь-якої монети</span></div></div>
-      <div class="pro-feat"><span class="pro-feat-ic">∞</span><div><b data-i18n="Без обмежень">Без обмежень</b><span data-i18n="необмежені прогнози та монети">необмежені прогнози та монети</span></div></div>
-    </div>
-    <div class="pro-pay-title" data-i18n="Спосіб оплати">Спосіб оплати</div>
-    <div class="pro-pays">
-      <div class="pro-pay" onclick="startPayment('usdt',this)">
-        <span class="pro-pay-ic" style="background:#26a17b">₮</span>
-        <span class="pro-pay-name">USDT</span>
-        <span class="pro-pay-net" data-i18n="TON / ERC-20 / TRC-20">TON / ERC-20 / TRC-20</span>
-      </div>
-      <div class="pro-pay" onclick="startPayment('visa',this)">
-        <span class="pro-pay-ic" style="background:#1a1f71;font-family:Georgia,serif;font-style:italic">V</span>
-        <span class="pro-pay-name">Visa</span>
-        <span class="pro-pay-net" data-i18n="Картка">Дебетова / кредитна</span>
-      </div>
-      <div class="pro-pay" onclick="startPayment('paypal',this)">
-        <span class="pro-pay-ic" style="background:#003087">P</span>
-        <span class="pro-pay-name">PayPal</span>
-        <span class="pro-pay-net">PayPal</span>
-      </div>
-    </div>
-    <button class="pro-cta" id="pro-cta" onclick="confirmPayment()" disabled data-i18n="Оберіть спосіб оплати">Оберіть спосіб оплати</button>
-    <div class="pro-demo-note" data-i18n="Демо-режим для презентації. Реальне списання коштів не виконується — потрібна серверна інтеграція платіжного провайдера.">⚠️ Демо-режим для презентації. Реальне списання коштів не виконується — потрібна серверна інтеграція платіжного провайдера.</div>
-    <button class="pro-close" onclick="closeProModal()" data-i18n="Пізніше">Пізніше</button>
+    <p class="pro-text" data-i18n="Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.">Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.</p>
+    <p class="pro-text" id="pro-key-note" data-i18n="Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях." hidden>Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях.</p>
+    <button class="pro-cta" id="pro-cta" onclick="continueTest()" data-i18n="Продовжити">Продовжити</button>
+    <button class="pro-close" onclick="closeProModal()" data-i18n="Не зараз">Не зараз</button>
   </div>
 </div>
-
 <!-- Profile Modal -->
 <div class="profile-overlay" id="modal-profile">
   <div class="profile-sheet">
@@ -4948,7 +4905,7 @@ const LANGUAGES={
     'Надішліть TON на цю адресу з іншого гаманця або біржі. Кошти з\'являться на балансі автоматично.':'Send TON to this address from another wallet or exchange. Funds will appear in your balance automatically.',
     'Купити TON за картку':'Buy TON with Card',
     'Обмін токенів (STON.fi)':'Token Swap (STON.fi)',
-    'Обміняти':'Swap','Обмін у мережі TON':'Swap on TON','Живий курс від STON.fi':'Live rate from STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Live rate and the best route from STON.fi. You confirm the swap in your own wallet.','Anthe не тримає твоїх коштів.':'Anthe never holds your funds.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe never holds your funds. Anthe\'s fee is up to {n}% of the swap.','Завантажую обмін…':'Loading the swap…','Обмін не завантажився. Перевір інтернет.':'The swap did not load. Check your connection.','Спробувати ще раз':'Try again','Відкрити STON.fi':'Open STON.fi','Закрити обмін':'Close',
+    'Обміняти':'Swap','Обмін у мережі TON':'Swap on TON','Живий курс від STON.fi':'Live rate from STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Live rate and the best route from STON.fi. You confirm the swap in your own wallet.','AI Прогнози':'AI forecasts','Тестова функція':'Test feature','Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.':'This feature is still being tested, so you may run into bugs. It is free, no payment needed.','Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях.':'The forecast needs your own Anthropic API key. You add it in Settings.','ШІ-прогноз':'AI forecast','Продовжити':'Continue','Не зараз':'Not now','Спробувати тестову функцію':'Try the test feature','ШІ-прогнози на базі Claude':'AI forecasts by Claude','Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.':'Personal analysis of any coin by Claude (Anthropic): trend, levels, a forecast for 48 hours and 1–2 weeks, signal and risks.','Anthe не тримає твоїх коштів.':'Anthe never holds your funds.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe never holds your funds. Anthe\'s fee is up to {n}% of the swap.','Завантажую обмін…':'Loading the swap…','Обмін не завантажився. Перевір інтернет.':'The swap did not load. Check your connection.','Спробувати ще раз':'Try again','Відкрити STON.fi':'Open STON.fi','Закрити обмін':'Close',
     'Продаю':'Sell','Отримую':'Receive',
     'Курс':'Rate','Мережева комісія':'Network Fee','Прослизання':'Slippage',
     'Обміняти через STON.fi':'Swap via STON.fi',
@@ -5020,7 +4977,7 @@ const LANGUAGES={
     'AMM DEX für TON':'AMM DEX für TON','AMM DEX для TON':'AMM DEX für TON','Ліквідний DEX':'Liquiditäts-DEX','IDO платформа':'IDO Platform','TON маркетплейс':'TON Marktplatz','Експлорер TON':'TON Explorer','Комісії':'Gebühren','Оберіть різні токени':'Verschiedene Token wählen',
     'Баланс гаманця':'Wallet-Guthaben',
     'Обмін токенів (STON.fi)':'Token-Tausch (STON.fi)',
-    'Обміняти':'Tauschen','Обмін у мережі TON':'Tausch auf TON','Живий курс від STON.fi':'Live-Kurs von STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Live-Kurs und beste Route von STON.fi. Du bestätigst den Tausch in deiner eigenen Wallet.','Anthe не тримає твоїх коштів.':'Anthe verwahrt dein Geld nie.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe verwahrt dein Geld nie. Die Anthe-Gebühr beträgt bis zu {n}% des Tauschs.','Завантажую обмін…':'Tausch wird geladen…','Обмін не завантажився. Перевір інтернет.':'Der Tausch wurde nicht geladen. Prüfe die Verbindung.','Спробувати ще раз':'Erneut versuchen','Відкрити STON.fi':'STON.fi öffnen','Закрити обмін':'Schließen',
+    'Обміняти':'Tauschen','Обмін у мережі TON':'Tausch auf TON','Живий курс від STON.fi':'Live-Kurs von STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Live-Kurs und beste Route von STON.fi. Du bestätigst den Tausch in deiner eigenen Wallet.','AI Прогнози':'KI-Prognosen','Тестова функція':'Testfunktion','Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.':'Diese Funktion wird noch getestet, Fehler sind möglich. Sie ist kostenlos, keine Zahlung nötig.','Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях.':'Die Prognose braucht deinen eigenen Anthropic-API-Schlüssel. Du fügst ihn in den Einstellungen hinzu.','ШІ-прогноз':'KI-Prognose','Продовжити':'Weiter','Не зараз':'Nicht jetzt','Спробувати тестову функцію':'Testfunktion ausprobieren','ШІ-прогнози на базі Claude':'KI-Prognosen mit Claude','Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.':'Persönliche Analyse jeder Münze durch Claude (Anthropic): Trend, Niveaus, Prognose für 48 Stunden und 1–2 Wochen, Signal und Risiken.','Anthe не тримає твоїх коштів.':'Anthe verwahrt dein Geld nie.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe verwahrt dein Geld nie. Die Anthe-Gebühr beträgt bis zu {n}% des Tauschs.','Завантажую обмін…':'Tausch wird geladen…','Обмін не завантажився. Перевір інтернет.':'Der Tausch wurde nicht geladen. Prüfe die Verbindung.','Спробувати ще раз':'Erneut versuchen','Відкрити STON.fi':'STON.fi öffnen','Закрити обмін':'Schließen',
     'Продаю':'Verkaufen','Отримую':'Erhalten',
     'Курс':'Kurs','Мережева комісія':'Netzwerkgebühr','Прослизання':'Slippage',
     'Обміняти через STON.fi':'Tauschen via STON.fi',
@@ -5082,7 +5039,7 @@ const LANGUAGES={
     'AMM DEX для TON':'AMM DEX dla TON','Ліквідний DEX':'DEX płynności','IDO платформа':'Platforma IDO','TON маркетплейс':'Rynek TON','Експлорер TON':'Eksplorator TON','Комісії':'Prowizje','Оберіть різні токени':'Wybierz różne tokeny',
     'Баланс гаманця':'Saldo portfela',
     'Обмін токенів (STON.fi)':'Wymiana tokenów (STON.fi)',
-    'Обміняти':'Wymień','Обмін у мережі TON':'Wymiana w sieci TON','Живий курс від STON.fi':'Kurs na żywo ze STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Kurs na żywo i najlepsza trasa ze STON.fi. Wymianę potwierdzasz we własnym portfelu.','Anthe не тримає твоїх коштів.':'Anthe nigdy nie przechowuje twoich środków.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe nigdy nie przechowuje twoich środków. Opłata Anthe to do {n}% wymiany.','Завантажую обмін…':'Ładowanie wymiany…','Обмін не завантажився. Перевір інтернет.':'Nie udało się załadować wymiany. Sprawdź połączenie.','Спробувати ще раз':'Spróbuj ponownie','Відкрити STON.fi':'Otwórz STON.fi','Закрити обмін':'Zamknij',
+    'Обміняти':'Wymień','Обмін у мережі TON':'Wymiana w sieci TON','Живий курс від STON.fi':'Kurs na żywo ze STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Kurs na żywo i najlepsza trasa ze STON.fi. Wymianę potwierdzasz we własnym portfelu.','AI Прогнози':'Prognozy AI','Тестова функція':'Funkcja testowa','Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.':'Ta funkcja jest jeszcze testowana, więc mogą wystąpić błędy. Jest bezpłatna, bez żadnych opłat.','Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях.':'Prognoza wymaga twojego własnego klucza Anthropic API. Dodasz go w ustawieniach.','ШІ-прогноз':'Prognoza AI','Продовжити':'Dalej','Не зараз':'Nie teraz','Спробувати тестову функцію':'Wypróbuj funkcję testową','ШІ-прогнози на базі Claude':'Prognozy AI od Claude','Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.':'Osobista analiza dowolnej monety od Claude (Anthropic): trend, poziomy, prognoza na 48 godzin i 1–2 tygodnie, sygnał i ryzyka.','Anthe не тримає твоїх коштів.':'Anthe nigdy nie przechowuje twoich środków.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe nigdy nie przechowuje twoich środków. Opłata Anthe to do {n}% wymiany.','Завантажую обмін…':'Ładowanie wymiany…','Обмін не завантажився. Перевір інтернет.':'Nie udało się załadować wymiany. Sprawdź połączenie.','Спробувати ще раз':'Spróbuj ponownie','Відкрити STON.fi':'Otwórz STON.fi','Закрити обмін':'Zamknij',
     'Продаю':'Sprzedaję','Отримую':'Otrzymuję',
     'Курс':'Kurs','Мережева комісія':'Opłata sieciowa','Прослизання':'Poślizg',
     'Обміняти через STON.fi':'Wymień przez STON.fi',
@@ -5144,7 +5101,7 @@ const LANGUAGES={
     'AMM DEX для TON':'AMM DEX для TON','Ліквідний DEX':'Ликвидный DEX','IDO платформа':'IDO платформа','TON маркетплейс':'TON маркетплейс','Експлорер TON':'Эксплорер TON','Комісії':'Комиссии','Оберіть різні токени':'Выберите разные токены',
     'Баланс гаманця':'Баланс кошелька',
     'Обмін токенів (STON.fi)':'Обмен токенов (STON.fi)',
-    'Обміняти':'Обменять','Обмін у мережі TON':'Обмен в сети TON','Живий курс від STON.fi':'Живой курс от STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Живой курс и лучший маршрут от STON.fi. Обмен подтверждаешь в своём кошельке.','Anthe не тримає твоїх коштів.':'Anthe никогда не хранит твои средства.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe никогда не хранит твои средства. Комиссия Anthe — до {n}% обмена.','Завантажую обмін…':'Загружаю обмен…','Обмін не завантажився. Перевір інтернет.':'Обмен не загрузился. Проверь интернет.','Спробувати ще раз':'Попробовать ещё раз','Відкрити STON.fi':'Открыть STON.fi','Закрити обмін':'Закрыть',
+    'Обміняти':'Обменять','Обмін у мережі TON':'Обмен в сети TON','Живий курс від STON.fi':'Живой курс от STON.fi','Живий курс і найкращий маршрут від STON.fi. Обмін підтверджуєш у своєму гаманці.':'Живой курс и лучший маршрут от STON.fi. Обмен подтверждаешь в своём кошельке.','AI Прогнози':'ИИ-прогнозы','Тестова функція':'Тестовая функция','Ця функція ще тестується, тому можливі помилки. Вона безкоштовна, оплата не потрібна.':'Эта функция ещё тестируется, поэтому возможны ошибки. Она бесплатна, оплата не нужна.','Для прогнозу потрібен твій власний ключ Anthropic API. Його додають у налаштуваннях.':'Для прогноза нужен твой собственный ключ Anthropic API. Его добавляют в настройках.','ШІ-прогноз':'ИИ-прогноз','Продовжити':'Продолжить','Не зараз':'Не сейчас','Спробувати тестову функцію':'Попробовать тестовую функцию','ШІ-прогнози на базі Claude':'ИИ-прогнозы на базе Claude','Персональний аналіз будь-якої монети від Claude (Anthropic): тренд, рівні, прогноз на 48 годин і 1–2 тижні, сигнал і ризики.':'Персональный анализ любой монеты от Claude (Anthropic): тренд, уровни, прогноз на 48 часов и 1–2 недели, сигнал и риски.','Anthe не тримає твоїх коштів.':'Anthe никогда не хранит твои средства.','Anthe не тримає твоїх коштів. Комісія Anthe: до {n}% від обміну.':'Anthe никогда не хранит твои средства. Комиссия Anthe — до {n}% обмена.','Завантажую обмін…':'Загружаю обмен…','Обмін не завантажився. Перевір інтернет.':'Обмен не загрузился. Проверь интернет.','Спробувати ще раз':'Попробовать ещё раз','Відкрити STON.fi':'Открыть STON.fi','Закрити обмін':'Закрыть',
     'Продаю':'Продаю','Отримую':'Получаю',
     'Курс':'Курс','Мережева комісія':'Комиссия сети','Прослизання':'Проскальзывание',
     'Обміняти через STON.fi':'Обменять через STON.fi',
@@ -5433,7 +5390,6 @@ requestAnimationFrame(()=>{
   const nav=document.getElementById('bottom-nav');
   const pill=document.getElementById('nav-pill');
   if(!nav||!pill) return;
-  const screens=['home','top','ai','news','wallet']; // порядок кнопок у доці
   let active=false, moved=false, startX=0, pillW=0, minL=0, maxL=0, pid=null, suppressClick=false;
   const DRAG_THRESHOLD=8; // збігається з fast-tap, щоб не було подвійної реакції
 
@@ -5483,9 +5439,10 @@ requestAnimationFrame(()=>{
     pill.style.transition=''; // повертаємо пружний перехід для фінального «доклацування»
     const navR=nav.getBoundingClientRect();
     const idx=nearestIdx(e.clientX-navR.left);
+    const b=btns()[idx], on=()=>nav.querySelector('.nav-btn.active');
+    if(b&&b!==on()) b.click();
     suppressClick=true; setTimeout(()=>{suppressClick=false;},400);
-    if(screens[idx]!==curName()) switchScreen(screens[idx]);
-    else movePill(btns()[idx]); // та сама вкладка — просто доклацуємо пілюлю назад
+    setTimeout(()=>{ const a=on(); if(a) movePill(a); },80); // та сама вкладка або вікно замість екрана — пілюля повертається до активної
   }
   nav.addEventListener('pointerup',end);
   nav.addEventListener('pointercancel',end);
@@ -5594,43 +5551,26 @@ function connectWcWallet(){
   showToast('🔗 WalletConnect: '+t('потрібна серверна інтеграція (projectId). Демо.'));
 }
 
-// ═══ TradingPro subscription ═══
+// ═══ Test features (Split View, AI forecast): one "test feature" window, then they stay open in this browser ═══
 let proSub=(function(){ try{ return JSON.parse(localStorage.getItem('tradingpro_sub')||'null'); }catch(e){ return null; } })();
 function isPro(){ return !!(proSub && proSub.active && (!proSub.expires || proSub.expires>Date.now())); }
-let _proGate=null, _payMethod=null;
+let _proGate=null;
 function openProModal(gate){
-  _proGate=gate||null; _payMethod=null;
-  document.querySelectorAll('.pro-pay').forEach(p=>p.classList.remove('sel'));
-  const cta=document.getElementById('pro-cta');
-  if(cta){ cta.disabled=true; cta.textContent=t('Оберіть спосіб оплати'); }
+  _proGate=gate||null;
+  document.getElementById('pro-name').textContent=gate==='forecast'?t('ШІ-прогноз'):'Split View';
+  document.getElementById('pro-key-note').hidden=gate!=='forecast';
   document.getElementById('modal-pro').classList.add('open');
 }
 function closeProModal(){ document.getElementById('modal-pro').classList.remove('open'); }
-function startPayment(method, el){
-  _payMethod=method;
-  document.querySelectorAll('.pro-pay').forEach(p=>p.classList.remove('sel'));
-  if(el) el.classList.add('sel');
-  const cta=document.getElementById('pro-cta');
-  const label={usdt:'Оплатити $5 через USDT',visa:'Оплатити $5 карткою Visa',paypal:'Оплатити $5 через PayPal'};
-  cta.disabled=false; cta.textContent=t(label[method]||'Оплатити $5');
-}
-function confirmPayment(){
-  if(!_payMethod) return;
-  const cta=document.getElementById('pro-cta');
-  cta.disabled=true; cta.textContent='⏳ '+t('Обробка платежу…');
-  // Демо: імітуємо звернення до платіжного провайдера. У проді → серверне списання + webhook активації.
-  setTimeout(()=>{
-    proSub={active:true,method:_payMethod,since:Date.now(),expires:Date.now()+30*24*3600*1000};
-    localStorage.setItem('tradingpro_sub',JSON.stringify(proSub));
-    updateProUI();
-    closeProModal();
-    showToast('✅ TradingPro '+t('активовано! Дякуємо')+' 🎉');
-    const gate=_proGate; _proGate=null;
-    if(gate==='split') switchScreen('split');
-    else if(gate==='forecast') renderForecastScreen();
-  },1400);
-}
-function updateProUI(){
+function continueTest(){
+  proSub={active:true,test:true,since:Date.now()};
+  try{ localStorage.setItem('tradingpro_sub',JSON.stringify(proSub)); }catch(e){}
+  updateProUI();
+  closeProModal();
+  const gate=_proGate; _proGate=null;
+  if(gate==='split') switchScreen('split');
+  else if(gate==='forecast') renderForecastScreen();
+}function updateProUI(){
   const locked=document.getElementById('ai-locked');
   const unlocked=document.getElementById('ai-unlocked');
   const pro=isPro();
