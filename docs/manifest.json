@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Anthe Ecosystems",
+  "short_name": "Anthe",
+  "description": "Anthe Trading, Messenger, Drift and Nebula in one app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
+  "icons": [
+    { "src": "icons/air-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/air-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/air-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Anthe Trading", "url": "./?app=trading", "icons": [{ "src": "icons/air-trading-192.png", "sizes": "192x192" }] },
+    { "name": "Messenger", "url": "./?app=messenger", "icons": [{ "src": "icons/air-messenger-192.png", "sizes": "192x192" }] },
+    { "name": "Drift", "url": "./?app=drift", "icons": [{ "src": "icons/air-drift-192.png", "sizes": "192x192" }] },
+    { "name": "Nebula", "url": "./?app=nebula", "icons": [{ "src": "icons/air-nebula-192.png", "sizes": "192x192" }] }
+  ]
+}
