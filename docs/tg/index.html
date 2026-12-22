@@ -1233,7 +1233,9 @@ body.light .top-list-row .ripple{background:rgba(0,168,69,0.12);}
 .split-grid.sp-dragging .split-pane{transition:transform .42s cubic-bezier(.22,.8,.18,1),border-color .2s,box-shadow .3s}
 .split-grid.sp-dragging .sp-chart{pointer-events:none}
 .split-grid.sp-settle .split-pane{transition:none}
-.split-grid .split-pane.sp-lift{z-index:30;border-color:rgba(58,214,255,.45);background:var(--glass-hi),var(--solid)!important;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 40px -10px rgba(58,214,255,.35)!important;will-change:transform}
+.split-grid .split-pane.sp-lift{z-index:30;background:var(--glass),var(--solid)!important;box-shadow:0 18px 50px -18px rgba(0,0,0,.8)!important;will-change:transform}
+.split-grid.sp-dragging .split-pane,.split-grid .split-pane.sp-lift{border-color:var(--border)!important}
+.split-grid.sp-dragging .split-pane::before,.split-grid .split-pane.sp-lift::before{opacity:0!important}
 .split-grid.sp-dragging .split-pane.sp-lift{transition:border-color .2s,box-shadow .3s}
 .sp-grab,.sp-grab *{cursor:grabbing!important}
 body.light .split-pane{box-shadow:var(--shadow-md-light)}
@@ -5829,7 +5831,7 @@ function openSplitCoinModal(i,btn){
   _coinPop={i,off(){ document.removeEventListener('pointerdown',out,true); document.removeEventListener('scroll',roll,true); document.removeEventListener('keydown',key,true); removeEventListener('resize',place);
     btn.classList.remove('open'); m.classList.remove('show'); m.style.pointerEvents='none'; m.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id')); setTimeout(()=>m.remove(),180); }};
   place();
-  requestAnimationFrame(()=>{ m.classList.add('show'); if(window.airWaveIn) airWaveIn(m,{dur:480,particles:5}); });
+  requestAnimationFrame(()=>{ m.classList.add('show'); if(window.airWaveIn) airWaveIn(m,{dur:950,particles:5}); });
   if(matchMedia('(hover:hover)').matches) m.querySelector('input').focus({preventScroll:true});   // on a phone the keyboard waits for a tap
 }
 function closeSplitCoinModal(){
@@ -5946,21 +5948,31 @@ function swapSplitPanes(a,b){
     pane.classList.remove('sp-press'); closeSplitCoinModal(); if(window.TVX) TVX.closeMenu();
     const panes=[...grid.querySelectorAll(':scope>.split-pane')], i=_spi(pane);
     const slots=panes.map(p=>({l:p.offsetLeft-(p.offsetParent===grid?0:grid.offsetLeft),t:p.offsetTop-(p.offsetParent===grid?0:grid.offsetTop),w:p.offsetWidth,h:p.offsetHeight}));
-    D={pane,panes,slots,from:i,to:i,gx:g.left,gy:g.top};
+    D={pane,panes,slots,from:i,to:i,gx:g.left,gy:g.top,rail:-1,px:0,py:0,jx:0,jy:0};
     grid.classList.add('sp-dragging'); pane.classList.add('sp-lift'); root.classList.add('sp-grab');
     if(S.touch) try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){}
     place();
   }
+  /* The window does not float freely: it slides along the straight line to a neighbour and stops at both ends.
+     With several neighbours the line nearest to the hand is taken, and a change of line is smoothed out. */
   function place(){
     raf=0; if(!D||!S) return;
-    const g=box(grid), x=S.cx-g.left, y=S.cy-g.top;
-    D.pane.style.transform=`translate3d(${S.cx-S.x-g.left+D.gx}px,${S.cy-S.y-g.top+D.gy}px,0) scale(.97)`;
-    let k=D.slots.findIndex(s=>x>=s.l&&x<=s.l+s.w&&y>=s.t&&y<=s.t+s.h);
-    if(k<0) k=x<-40||y<-40||x>g.width+40||y>g.height+40?D.from:D.to;     // far away from the grid: nothing to swap with
+    const g=box(grid), dx=S.cx-S.x-g.left+D.gx, dy=S.cy-S.y-g.top+D.gy, a=D.slots[D.from]; let m=null;
+    D.slots.forEach((b,k)=>{
+      if(k===D.from) return;
+      const vx=b.l+b.w/2-a.l-a.w/2, vy=b.t+b.h/2-a.t-a.h/2, t=Math.max(0,Math.min(1,(dx*vx+dy*vy)/(vx*vx+vy*vy))), d=Math.hypot(dx-vx*t,dy-vy*t)-(k===D.rail?30:0);
+      if(!m||d<m.d) m={k,t,d,x:vx*t,y:vy*t,f:Math.min(1,b.w/a.w,b.h/a.h)};
+    });
+    if(!m) return;
+    if(m.k!==D.rail){ if(D.rail>=0){ D.jx=D.px-m.x; D.jy=D.py-m.y; } D.rail=m.k; }
+    D.px=m.x+D.jx; D.py=m.y+D.jy;
+    D.pane.style.transform=`translate3d(${D.px}px,${D.py}px,0) scale(${.985*(1+(m.f-1)*m.t)})`;
+    if(Math.hypot(D.jx,D.jy)>.5){ D.jx*=.8; D.jy*=.8; raf=requestAnimationFrame(place); } else D.jx=D.jy=0;
+    const k=m.t>(D.to===m.k?.35:.5)?m.k:D.from;                          // past the middle the neighbour takes the free place
     if(k===D.to) return;
     if(D.to!==D.from) D.panes[D.to].style.transform='';
     D.to=k;
-    if(k!==D.from){ const a=D.slots[D.from], b=D.slots[k]; D.panes[k].style.transform=`translate3d(${a.l+a.w/2-b.l-b.w/2}px,${a.t+a.h/2-b.t-b.h/2}px,0) scale(${Math.min(1,a.w/b.w,a.h/b.h)})`; }   // the big window shrinks to fit a small place
+    if(k!==D.from){ const b=D.slots[k]; D.panes[k].style.transform=`translate3d(${a.l+a.w/2-b.l-b.w/2}px,${a.t+a.h/2-b.t-b.h/2}px,0) scale(${Math.min(1,a.w/b.w,a.h/b.h)})`; }   // the big window shrinks to fit a small place
   }
   function finish(keep){
     if(!D){ drop(); return; }
@@ -13509,6 +13521,8 @@ body.light .nw-thumb .nw-mono{color:rgba(16,32,72,.4)}
 @media (max-width:700px),(pointer:coarse){.content{scrollbar-gutter:auto;scrollbar-width:none}.content::-webkit-scrollbar{display:none}}
 /* Split View: coin list under the button */
 .cxm-pick{display:flex;flex-direction:column;width:min(300px,calc(100vw - 16px));background:var(--glass-hi),rgba(12,15,24,0.985)}body.light .cxm-pick{background:#fff}
+.cxm-pick.show{transition:opacity .4s ease,transform .6s cubic-bezier(.22,.8,.18,1)}
+.cxm-pick.wv-run,.cxm-pick.wv-run::after{animation-timing-function:cubic-bezier(.4,.1,.25,1)!important}
 .cp-find{display:flex;align-items:center;gap:9px;flex:none;height:38px;margin:0 0 6px;padding:0 11px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.03);color:var(--text3);transition:border-color .2s}
 .cp-find:focus-within{border-color:rgba(58,214,255,.45)}.cp-find svg{width:15px;height:15px;flex:none}
 .cp-find input{flex:1;min-width:0;border:none;background:none;outline:none;color:var(--text);font:400 13.5px var(--font)}.cp-find input::placeholder{color:var(--text3)}
