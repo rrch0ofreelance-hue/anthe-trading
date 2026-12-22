@@ -1227,7 +1227,15 @@ body.light .top-list-row .ripple{background:rgba(0,168,69,0.12);}
   box-shadow:var(--glow-md);
   transition:transform .3s cubic-bezier(0.34,1.56,0.64,1),border-color .2s,box-shadow .3s;
   animation:paneIn .55s cubic-bezier(0.22,1,0.36,1) both}
-.split-pane:active{transform:scale(0.985)}
+/* the window sinks while it is being picked up, then goes after the pointer; the one it meets moves to its place */
+.split-pane.sp-press{transform:scale(0.985)}
+.sp-head{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.split-grid.sp-dragging .split-pane{transition:transform .42s cubic-bezier(.22,.8,.18,1),border-color .2s,box-shadow .3s}
+.split-grid.sp-dragging .sp-chart{pointer-events:none}
+.split-grid.sp-settle .split-pane{transition:none}
+.split-grid .split-pane.sp-lift{z-index:30;border-color:rgba(58,214,255,.45);background:var(--glass-hi),var(--solid)!important;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 40px -10px rgba(58,214,255,.35)!important;will-change:transform}
+.split-grid.sp-dragging .split-pane.sp-lift{transition:border-color .2s,box-shadow .3s}
+.sp-grab,.sp-grab *{cursor:grabbing!important}
 body.light .split-pane{box-shadow:var(--shadow-md-light)}
 body.light .split-grid-menu{box-shadow:var(--shadow-lg-light)}
 .split-pane::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
@@ -5598,19 +5606,19 @@ function _splitPaneHTML(i){
   const sym=splitState.coins[i];
   const c=coinInfo(sym);
   const tf=splitState.tfs[i]||splitState.interval;
-  return `<div class="split-pane" id="split-pane-${i}" style="view-transition-name:sp-${i};--cc:${c.color}">
+  return `<div class="split-pane" id="split-pane-${i}" data-i="${i}" style="view-transition-name:sp-${i};--cc:${c.color}">
     <div class="sp-glow" style="background:radial-gradient(95% 75% at 50% 118%,${c.bg},transparent 72%)"></div>
-    <div class="sp-head">
+    <div class="sp-head" title="Hold and drag to swap the windows">
       <div class="sp-left">
-        <button class="sp-coin" aria-haspopup="listbox" onclick="openSplitCoinModal(${i},this)" title="${t('Оберіть монету')}">
+        <button class="sp-coin" aria-haspopup="listbox" onclick="openSplitCoinModal(_spi(this),this)" title="${t('Оберіть монету')}">
           <span class="sp-avatar" style="background:${c.bg};color:${c.color}">${c.emoji}</span>
           <span class="sp-sym">${sym}</span>
           <svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <button class="sp-tf" id="sp-tf-${i}" onclick="openSplitTfMenu(${i},this)" title="Timeframe">${SPLIT_TF_LABEL[tf]||tf}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="sp-tf" id="sp-tf-${i}" onclick="openSplitTfMenu(_spi(this),this)" title="Timeframe">${SPLIT_TF_LABEL[tf]||tf}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <span class="sp-tools">
-          <button class="sp-ic" onclick="toggleSplitPaneFull(${i})" title="Expand to the whole page (Esc to close)">${SP_ICON_EXPAND}</button>
-          <button class="sp-ic" onclick="popoutSplitPane(${i})" title="Open in a separate window">${SP_ICON_POP}</button>
+          <button class="sp-ic" onclick="toggleSplitPaneFull(_spi(this))" title="Expand to the whole page (Esc to close)">${SP_ICON_EXPAND}</button>
+          <button class="sp-ic" onclick="popoutSplitPane(_spi(this))" title="Open in a separate window">${SP_ICON_POP}</button>
         </span>
       </div>
       <div class="sp-right">
@@ -5896,6 +5904,94 @@ function selectSplitCoin(sym){
   // Графік панелі не знищуємо — той самий інстанс просто перемикає монету
   loadSplitPane(i);
 }
+
+// ─── Вікна Split View міняються місцями перетягуванням ───
+// Беремо за шапку (миша — одразу, палець — після короткого утримання) або утримуючи мишу на графіку.
+// Переїжджає сама панель разом із графіком: масштаб, таймфрейм і рівні лишаються як були.
+function _spi(el){ return +el.closest('.split-pane').dataset.i; }
+function swapSplitPanes(a,b){
+  const P=document.getElementById('split-pane-'+a), Q=document.getElementById('split-pane-'+b);
+  if(a===b||!P||!Q) return;
+  for(const L of [splitState.coins,splitState.tfs]){ const x=L[a]; L[a]=L[b]; L[b]=x; }
+  saveSplitPrefs();
+  P.parentNode.classList.add('no-intro');
+  const mark=document.createComment(''); P.replaceWith(mark); Q.replaceWith(P); mark.replaceWith(Q);
+  for(const [p,i] of [[P,b],[Q,a]]){
+    p.id='split-pane-'+i; p.dataset.i=i;
+    for(const [q,id] of [['.sp-tf','sp-tf-'],['.sp-price','sp-price-'],['.sp-chg','sp-chg-'],['.sp-chart>.tvx-host','split-chart-']]){ const e=p.querySelector(q); if(e) e.id=id+i; }
+  }
+  if(window.TVX) TVX.splitSwap(a,b);
+  if(splitState.n===3&&!(a&&b)){ loadSplitPane(a); loadSplitPane(b); }   // the big window and a small one draw their charts differently
+}
+(function(){
+  const grid=document.getElementById('split-grid'); if(!grid) return;
+  let S=null, D=null, raf=0, busy=false, eat=-1e9;                      // S: pressed, D: carried
+  const box=e=>e.getBoundingClientRect(), root=document.documentElement;
+  const calm=()=>root.classList.contains('pragmatic')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function drop(){ if(S){ clearTimeout(S.t); S.pane.classList.remove('sp-press'); S=null; } }
+  grid.addEventListener('pointerdown',e=>{
+    if(e.button||!e.isPrimary||S||D||busy||splitState.n<2) return;
+    const pane=e.target.closest('.split-pane'); if(!pane||pane.classList.contains('sp-full')) return;
+    const head=!!e.target.closest('.sp-head'), touch=e.pointerType!=='mouse', btn=e.target.closest('button');
+    if(!head){                                                          // on the chart a finger already means "scroll" and "menu", so only the mouse
+      const c=e.target.closest('.sp-chart'); if(touch||!c||btn||(window.TVX&&TVX.splitArming(_spi(pane)))) return;
+      const r=box(c); if(e.clientX>r.right-70||e.clientY>r.bottom-28) return;   // the scales are for stretching
+    }
+    S={pane,head,touch,id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,t:0};
+    if(!head||touch) S.t=setTimeout(lift,touch?260:380);
+    if(!btn) pane.classList.add('sp-press');
+  });
+  function lift(){
+    if(!S) return; clearTimeout(S.t); const pane=S.pane, g=box(grid); if(!pane.isConnected){ drop(); return; }
+    pane.classList.remove('sp-press'); closeSplitCoinModal(); if(window.TVX) TVX.closeMenu();
+    const panes=[...grid.querySelectorAll(':scope>.split-pane')], i=_spi(pane);
+    const slots=panes.map(p=>({l:p.offsetLeft-(p.offsetParent===grid?0:grid.offsetLeft),t:p.offsetTop-(p.offsetParent===grid?0:grid.offsetTop),w:p.offsetWidth,h:p.offsetHeight}));
+    D={pane,panes,slots,from:i,to:i,gx:g.left,gy:g.top};
+    grid.classList.add('sp-dragging'); pane.classList.add('sp-lift'); root.classList.add('sp-grab');
+    if(S.touch) try{ navigator.vibrate&&navigator.vibrate(12); }catch(_){}
+    place();
+  }
+  function place(){
+    raf=0; if(!D||!S) return;
+    const g=box(grid), x=S.cx-g.left, y=S.cy-g.top;
+    D.pane.style.transform=`translate3d(${S.cx-S.x-g.left+D.gx}px,${S.cy-S.y-g.top+D.gy}px,0) scale(.97)`;
+    let k=D.slots.findIndex(s=>x>=s.l&&x<=s.l+s.w&&y>=s.t&&y<=s.t+s.h);
+    if(k<0) k=x<-40||y<-40||x>g.width+40||y>g.height+40?D.from:D.to;     // far away from the grid: nothing to swap with
+    if(k===D.to) return;
+    if(D.to!==D.from) D.panes[D.to].style.transform='';
+    D.to=k;
+    if(k!==D.from){ const a=D.slots[D.from], b=D.slots[k]; D.panes[k].style.transform=`translate3d(${a.l+a.w/2-b.l-b.w/2}px,${a.t+a.h/2-b.t-b.h/2}px,0) scale(${Math.min(1,a.w/b.w,a.h/b.h)})`; }   // the big window shrinks to fit a small place
+  }
+  function finish(keep){
+    if(!D){ drop(); return; }
+    if(raf){ cancelAnimationFrame(raf); place(); }
+    const {pane,panes,from,to}=D, els=to===from?[pane]:[pane,panes[to]], was=els.map(box);
+    D=null; drop(); busy=true; eat=performance.now();
+    grid.classList.remove('sp-dragging'); grid.classList.add('sp-settle'); root.classList.remove('sp-grab');
+    els.forEach(p=>{ p.style.transform=''; });
+    if(keep&&to!==from) swapSplitPanes(from,to);
+    const done=()=>{ busy=false; grid.classList.remove('sp-settle'); pane.classList.remove('sp-lift'); };
+    if(calm()||!pane.animate){ done(); return; }
+    els.forEach((p,i)=>{ const a=was[i], b=box(p); if(!b.width) return;
+      p.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:460,easing:'cubic-bezier(.22,.8,.18,1)'}); });
+    setTimeout(done,470);
+  }
+  addEventListener('pointermove',e=>{
+    if(!S||e.pointerId!==S.id) return; S.cx=e.clientX; S.cy=e.clientY;
+    if(D){ if(!raf) raf=requestAnimationFrame(place); return; }
+    const d=Math.hypot(S.cx-S.x,S.cy-S.y);
+    if(S.head&&!S.touch){ if(d>6) lift(); } else if(d>(S.touch?9:5)) drop();   // the page scrolls or the chart moves, as before
+  },true);
+  addEventListener('pointerup',e=>{ if(S&&e.pointerId===S.id) finish(true); },true);
+  addEventListener('pointercancel',e=>{ if(S&&e.pointerId===S.id) finish(false); },true);
+  addEventListener('blur',()=>finish(false)); addEventListener('resize',()=>{ if(D) finish(false); });
+  addEventListener('mousemove',e=>{ if(D) e.stopPropagation(); },true);        // the chart under the hand must not move too
+  addEventListener('selectstart',e=>{ if(S) e.preventDefault(); },true);
+  addEventListener('contextmenu',e=>{ if(D||(S&&S.touch)){ e.preventDefault(); e.stopPropagation(); } },true);
+  addEventListener('click',e=>{ if(performance.now()-eat<80){ e.preventDefault(); e.stopPropagation(); } },true);
+  addEventListener('keydown',e=>{ if(D&&e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); finish(false); } },true);
+  grid.addEventListener('touchmove',e=>{ if(D) e.preventDefault(); },{passive:false});
+})();
 
 // Init TonConnect after page load
 document.addEventListener('DOMContentLoaded', initTonConnect);
@@ -7305,9 +7401,9 @@ function playLogoAnim(e, andReload){
     if(c&&(c.host!==host||c.compact!==!!(o&&o.compact))){ c.destroy(); c=null; }
     if(!c){
       c=split[i]=new AirChart(host,{kind:'split',pane:i,compact:!!(o&&o.compact),type:type,ind:splitInds(),
-        onPrice:function(p){ try{ _updateSplitPrice(i,p); }catch(e){} },
+        onPrice:function(p){ try{ _updateSplitPrice(c.o.pane,p); }catch(e){} },
         onCross:syncCross, onEnter:function(ch){ splitActive=ch; },
-        setType:function(t){ setSplitType(t); }, setTf:function(t){ setSplitPaneTf(i,t); },
+        setType:function(t){ setSplitType(t); }, setTf:function(t){ setSplitPaneTf(c.o.pane,t); },
         setInd:function(n,v){ TVX.splitInd(n,v); }});
     }
     c.setType(type); c.load(sym,tf);
@@ -7751,6 +7847,8 @@ function playLogoAnim(e, andReload){
       } else { applyEngine(); if(window.airBirthWave) airBirthWave(wrap); }
       toast(engine==='tv'?'TradingView chart · TradingView data feed, indicators & drawing tools':'Anthe Trading chart · live Binance candles, alerts & tools',true,2600); },
     splitPane:splitPane,
+    splitSwap:function(a,b){ var x=split[a], y=split[b]; split[a]=y; split[b]=x; if(x) x.o.pane=b; else delete split[b]; if(y) y.o.pane=a; else delete split[a]; },
+    splitArming:function(i){ return !!(split[i]&&split[i]._arming); },
     splitDestroyAll:function(){ Object.keys(split).forEach(function(k){ split[k].destroy(); }); split={}; splitActive=null; },
     splitSetInterval:function(tf){ Object.keys(split).forEach(function(k){ var c=split[k]; if(c.sym) c.load(c.sym,tf); }); },
     splitSetType:function(t){ Object.keys(split).forEach(function(k){ split[k].setType(t); }); },
@@ -7788,7 +7886,7 @@ function playLogoAnim(e, andReload){
   });
 
   /* ── click-to-copy for key values + fluid toast ───────────────────── */
-  var COPY_SEL='.market-stat-val,.price-hero-val,.price-hero-ticker,.price-hero-pair,.price-stat-val,.sp-price,.sp-sym,.coin-price,.ind-val,#rsi-val';
+  var COPY_SEL='.market-stat-val,.price-hero-val,.price-hero-ticker,.price-hero-pair,.price-stat-val,.sp-price,.coin-price,.ind-val,#rsi-val';
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest&&e.target.closest(COPY_SEL); if(!t) return;
     var txt=(t.textContent||'').replace(/USDT\s*$/,'').trim(); if(!txt||txt==='—') return;
