@@ -6,12 +6,14 @@ Telegram Mini App. **Early Access.**
 
 | | |
 |---|---|
-| Website | https://rrch0ofreelance-hue.github.io/anthe-trading/?app=trading |
-| Telegram Mini App build | https://rrch0ofreelance-hue.github.io/anthe-trading/tg/?app=trading |
+| Website | https://rrch0ofreelance-hue.github.io/anthe-trading/ |
+| Telegram Mini App build | https://rrch0ofreelance-hue.github.io/anthe-trading/tg/ |
 
-Without `?app=trading` the site opens on the Anthe hub, the home of all Anthe apps.
+The site opens on the Anthe hub, the home of all Anthe apps. Choose **Anthe Trading** there to open the terminal.
 
-![Home screen](assets/home.jpg)
+![Anthe hub](assets/hub.jpg)
+
+![Anthe Trading home screen](assets/home.jpg)
 
 | Split View | Coin page |
 |---|---|
@@ -45,13 +47,14 @@ Press **Swap** on the page of a TON coin, or **Swap on TON** on the home screen.
 | GRAM balance and its USD value | In the swap window | In the Wallet tab too |
 
 - Users sign every swap in their own wallet. Anthe never holds funds and never sees keys.
-- Anthe asks for an integrator fee of up to 0.5%, and the swap window says so. The rate and the address are the `REFERRAL` constants in `index.html`.
+- Anthe takes no fee on swaps at the moment. An integrator fee is supported but switched off: see `REFERRAL.ENABLED` in `index.html`.
 - The widget is loaded from `widget.ston.fi` only when a visitor opens the swap for the first time.
 - If it cannot load, the window offers a retry and a link to the same pair on STON.fi.
 
 Next: a market page for tokens that trade only on TON, charts for them, and swaps in the Windows app.
 
 <img src="assets/ton-connect.jpg" width="280" alt="TON Connect in the Mini App">
+
 ## Repository
 
 ```
