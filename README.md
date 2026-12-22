@@ -26,7 +26,6 @@ The site opens on the Anthe hub, the home of all Anthe apps. Choose **Anthe Trad
 - **Agent**: scans the 1m and 15m charts (ICT concepts, liquidity, RSI) and marks an intraday setup on the chart.
   It is a chart analysis tool, not financial advice, and it does not place trades.
 - **Market and news**: Binance pairs by volume, seven news feeds, Fear & Greed index.
-- **AI forecast**: optional, with the user's own Anthropic API key, which is kept in their browser.
 - **Nebula wallet**: a self-custody wallet for Ethereum, BNB Chain, Polygon, Arbitrum and Base. It opens on test networks.
   The keys are encrypted with the user's password and never leave the device.
 - **Five interface languages**: English, Ukrainian, German, Polish, Russian.
